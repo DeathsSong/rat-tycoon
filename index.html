@@ -7,8 +7,8 @@
 <meta name="description" content="Run a tiny shop with Clover and the crew. Grow mint, sell tea and expand your rat-run business.">
 <meta name="robots" content="noindex,nofollow">
 <title>Rat Tycoon</title>
-<link rel="icon" type="image/png" href="./clover.png">
-<link rel="apple-touch-icon" href="./clover.png">
+<link rel="icon" type="image/png" href="./shop-icon.png">
+<link rel="apple-touch-icon" href="./shop-icon.png">
 <link rel="license" href="./credits.txt">
 <style>
 *{box-sizing:border-box}
@@ -28,11 +28,11 @@ body{
 canvas{display:block;width:100%;height:100%;border:none;outline:none;
   touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #opening{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;
-  text-align:center;background:#671d39}
-h1{font:bold clamp(26px,5.4vh,53px)/1.12 Georgia,serif;letter-spacing:-.025em;margin:0 0 -.4em;text-shadow:0 3px #461329;z-index:1}
-#mascot{width:clamp(80px,23vh,210px);height:auto;max-width:58%;user-select:none;pointer-events:none}
-.track{width:59%;max-width:280px;padding:2px;height:13px;border-radius:1em;background:#2f0519;
-  margin:clamp(17px,4vh,34px) auto 0;box-shadow:0 0 0 1px #b65837}
+  text-align:center;background:radial-gradient(ellipse at center,#811f40 0%,#631333 54%,#50071f 100%)}
+h1{font:bold clamp(25px,min(12vw,6.3vh),56px)/1.1 Georgia,serif;letter-spacing:-.025em;margin:0;
+  text-shadow:0 2px #a5421f,0 4px #480e20,0 5px 14px #37091680}
+.track{width:59%;max-width:280px;padding:2px;height:14px;border-radius:1em;background:#2f0519;
+  margin:clamp(18px,4vh,32px) auto 0;box-shadow:0 0 0 1px #ffcb60,0 3px 0 #40101e}
 #fill{width:100%;height:100%;background:linear-gradient(#ffe390,#ffa526);border-radius:inherit;
   transform-origin:left;transform:scaleX(0);transition:transform .13s linear}
 #message{max-width:88%;margin:.9em auto 0;font-size:clamp(13px,2vh,17px)}
@@ -43,7 +43,7 @@ h1{font:bold clamp(26px,5.4vh,53px)/1.12 Georgia,serif;letter-spacing:-.025em;ma
   background:#41102b;color:#fff4d2;text-align:center;pointer-events:none}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){#fill{transition:none}}
-@media(max-height:470px){#credits{bottom:5px}#mascot{width:20vh}}
+@media(max-height:470px){#credits{bottom:5px}}
 </style>
 </head>
 <body>
@@ -52,7 +52,7 @@ h1{font:bold clamp(26px,5.4vh,53px)/1.12 Georgia,serif;letter-spacing:-.025em;ma
     <canvas id="canvas" tabindex="0" aria-label="Rat Tycoon shop. Tap a plot to build or select a station to upgrade."></canvas>
     <div id="opening">
       <h1>Rat Tycoon</h1>
-      <img id="mascot" src="./clover.png" alt="Clover with a mint sprig" width="512" height="512">
+
       <div id="track" class="track" aria-hidden="true"><div id="fill"></div></div>
       <p id="message" role="status">Opening the shop…</p>
       <button id="retry" type="button" hidden>Try again</button>
@@ -64,7 +64,7 @@ h1{font:bold clamp(26px,5.4vh,53px)/1.12 Georgia,serif;letter-spacing:-.025em;ma
 </main>
 <script>
 'use strict';
-const build={"version":"0.6.2","files":{"shop.wasm":{"url":"./wasm-95c744b23efadc.bin","mime":"application/wasm","bytes":39513091},"shop.pck":{"url":"./pck-17122d89382ffb.bin","mime":"application/octet-stream","bytes":12890336}},"loader":"./engine-bfb78bba6cc41c.js"};
+const build={"version":"0.6.3","files":{"shop.wasm":{"url":"./wasm-95c744b23efadc.bin","mime":"application/wasm","bytes":39513091},"shop.pck":{"url":"./pck-c5424a31f51fab.bin","mime":"application/octet-stream","bytes":12755952}},"loader":"./engine-bfb78bba6cc41c.js"};
 const el=id=>document.getElementById(id);
 const stage=el('stage'),screenBox=el('screen'),canvas=el('canvas'),opening=el('opening');
 function fit(){
