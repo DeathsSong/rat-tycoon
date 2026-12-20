@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preload" as="image" href="./counter-54be79562be53e.webp" fetchpriority="high">
 <meta name="theme-color" content="#671d39">
 <meta name="description" content="Run a tiny shop with Clover and the crew. Grow mint, sell tea and expand your rat-run business.">
 <meta name="robots" content="noindex,nofollow">
@@ -27,23 +31,124 @@ body{
 }
 canvas{display:block;width:100%;height:100%;border:none;outline:none;
   touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-#opening{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;
-  text-align:center;background:radial-gradient(ellipse at center,#811f40 0%,#631333 54%,#50071f 100%)}
-h1{font:bold clamp(25px,min(12vw,6.3vh),56px)/1.1 Georgia,serif;letter-spacing:-.025em;margin:0;
-  text-shadow:0 2px #a5421f,0 4px #480e20,0 5px 14px #37091680}
-.track{width:59%;max-width:280px;padding:2px;height:14px;border-radius:1em;background:#2f0519;
-  margin:clamp(18px,4vh,32px) auto 0;box-shadow:0 0 0 1px #ffcb60,0 3px 0 #40101e}
-#fill{width:100%;height:100%;background:linear-gradient(#ffe390,#ffa526);border-radius:inherit;
-  transform-origin:left;transform:scaleX(0);transition:transform .13s linear}
-#message{max-width:88%;margin:.9em auto 0;font-size:clamp(13px,2vh,17px)}
-#retry{padding:.7em 1.6em;margin-top:1.2em;background:#ffcb60;color:#4b1a16;font:bold 17px Georgia,serif;
+#opening{position:absolute;inset:0;overflow:hidden;isolation:isolate;background:#550821;
+  color:#ffedba;text-align:center;container-type:inline-size;touch-action:manipulation}
+#poster{position:absolute;top:var(--poster-y,0px);height:var(--poster-h,100%);width:100%;
+  background:radial-gradient(ellipse at center,#b22a45 0%,#740f2e 55%,#510521 100%)}
+h1{position:absolute;inset:15% 0 auto;margin:0;font:bold clamp(25px,12cqw,62px)/1 Georgia,serif;
+  letter-spacing:-.025em;text-shadow:0 2px #a5421f,0 4px #480e20,0 5px 14px #37091680}
+#poster.painted h1{clip-path:inset(50%)}
+#floor{position:absolute;left:12%;top:62.2%;width:76%;height:7%;transform:translateY(-50%);
+  background:radial-gradient(ellipse,#40160b80 0%,#44160746 37%,#41130f00 69%)}
+#worker{position:absolute;left:0;top:61.7%;width:100%;aspect-ratio:720/587;transform:translateY(-76.66%);
+  background:50% 50%/100% 100% no-repeat;pointer-events:none}
+#meter{position:absolute;left:0;top:76.4%;width:100%;text-align:center}
+.track{position:relative;width:79%;height:6.8cqw;border:0.56cqw solid #ffcb60;border-radius:8cqw;
+  background:#2d0017;box-shadow:0 3px 0 #46081c,inset 0 1px 4px #19030d;margin:0 auto;transform:translateY(-50%)}
+#rail{position:absolute;inset:.88cqw;border-radius:8cqw}
+#fill{position:absolute;inset:0 auto 0 0;width:max(4.2cqw,var(--progress,0%));border-radius:inherit;
+  background:linear-gradient(#ffda4b,#f2940a);box-shadow:inset 0 0 0 .35cqw #ffe165;transition:width .18s linear}
+#paw{position:absolute;right:0;top:50%;transform:translate(50%,-50%);width:8.5cqw;height:8.5cqw;
+  border-radius:50%;background:linear-gradient(#ffbc16,#d8700b);border:.66cqw solid #ffe487;
+  box-shadow:0 0 0 .4cqw #863d12,0 2px 4px #41071677}
+#paw:before{content:"";position:absolute;top:45%;left:31%;width:38%;height:34%;border-radius:55% 55% 45% 45%;background:#fff1c0}
+#paw:after{content:"";position:absolute;width:1.14cqw;height:1.4cqw;top:33%;left:10%;border-radius:60%;background:#fff1c0;
+  box-shadow:1.45cqw -.92cqw #fff1c0,3.05cqw -.92cqw #fff1c0,4.5cqw 0 #fff1c0}
+#message{max-width:92%;margin:0 auto;font:bold clamp(12px,4.8cqw,29px)/1.22 Georgia,serif;
+  font-variant-numeric:tabular-nums;text-shadow:0 2px 0 #370717}
+#retry{padding:.6em 1.55em;margin-top:.6em;background:#ffcb60;color:#4b1a16;font:bold clamp(14px,4cqw,18px) Georgia,serif;
   border:2px solid #ffebac;box-shadow:0 3px #bc6a24;border-radius:24px;cursor:pointer}
-#credits{position:absolute;bottom:1rem;color:#f1cea6;font-size:12px;text-underline-offset:.2em}
+#credits{position:absolute;bottom:1%;left:50%;transform:translateX(-50%);color:#ffdcaa;padding:.65em 1em;
+  font-size:clamp(11px,3.2cqw,14px);text-underline-offset:.22em}
+#opening.problem #meter{top:71%;padding:0 3%}
+#opening.problem #message{font-size:clamp(14px,4.3cqw,23px)}
+#opening.problem #credits{bottom:0}
+@media(max-height:490px){#opening.problem #credits{display:none}#opening.problem #message{font-size:3.9cqw}}
+@media(prefers-reduced-motion:reduce){#fill{transition:none}}
+#opening.reduced #fill{transition:none}
 #temporary{position:absolute;bottom:11%;left:5%;right:5%;margin:0;padding:12px;border-radius:14px;
   background:#41102b;color:#fff4d2;text-align:center;pointer-events:none}
 [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){#fill{transition:none}}
-@media(max-height:470px){#credits{bottom:5px}}
+/* Inline after the web shell styles. Keep the playable canvas in the safe area. */
+#stage {
+  position: relative;
+  top: var(--fs-room, 0px);
+  height: calc(100% - var(--fs-room, 0px));
+}
+#fullscreen {
+  position: fixed;
+  z-index: 20;
+  top: calc(env(safe-area-inset-top, 0px) + 8px);
+  right: calc(env(safe-area-inset-right, 0px) + 8px);
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  appearance: none;
+  color: #ffdd83;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#fullscreen span {
+  position: absolute;
+  left: 50%;
+  top: var(--fs-center, 22px);
+  transform: translate(-50%, -50%);
+  width: var(--fs-diameter, 40px);
+  height: var(--fs-diameter, 40px);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  border: 1.5px solid #ffcf69;
+  background: linear-gradient(#983c53, #681734 55%, #520e2c);
+  box-shadow: inset 0 1px 0 #ffefc24a, 0 1.5px 0 #400924, 0 2px 4px #33081c55;
+}
+#fullscreen svg {width: 62%; height: 62%; display: block}
+#fullscreen .fs-in, #fullscreen[data-active] .fs-out {display: none}
+#fullscreen[data-active] .fs-in {display: block}
+#fullscreen:focus-visible {outline: none}
+#fullscreen:focus-visible span, #fs-help button:focus-visible {
+  outline: 2px solid #fff3c9;
+  outline-offset: 1px;
+}
+@media (hover:hover) {
+  #fullscreen:hover span {background: linear-gradient(#aa4a5b, #801f40 60%, #650f30); color: #fff4c6}
+}
+#fullscreen:active span {box-shadow: inset 0 2px 4px #410721; background: #511029}
+#fs-help {
+  width: min(340px, calc(100vw - 32px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+  max-height: 88%;
+  margin: auto;
+  padding: 20px;
+  color: #4e1427;
+  border: 2px solid #ffcc67;
+  background: #fff0cf;
+  border-radius: 20px;
+  box-shadow: 0 4px 0 #ae6529, 0 10px 34px #230518bb;
+  text-align: center;
+}
+#fs-help::backdrop {background: #31081fb8}
+#fs-help strong {font: bold 23px/1.1 Georgia, serif}
+#fs-help p {margin: 12px 0 18px; font: 500 16px/1.45 system-ui, sans-serif}
+#fs-help button {
+  min-height: 44px;
+  border: 1px solid #e3a03f;
+  border-radius: 24px;
+  padding: 8px 24px;
+  color: #fff1bd;
+  background: #731f3e;
+  font: 700 16px/1.3 system-ui, sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#fs-help button:focus-visible {outline-color: #6a1536}
+
 </style>
 </head>
 <body>
@@ -51,20 +156,28 @@ h1{font:bold clamp(25px,min(12vw,6.3vh),56px)/1.1 Georgia,serif;letter-spacing:-
   <div id="screen">
     <canvas id="canvas" tabindex="0" aria-label="Rat Tycoon shop. Tap a plot to build or select a station to upgrade."></canvas>
     <div id="opening">
-      <h1>Rat Tycoon</h1>
-
-      <div id="track" class="track" aria-hidden="true"><div id="fill"></div></div>
-      <p id="message" role="status">Opening the shop…</p>
-      <button id="retry" type="button" hidden>Try again</button>
+      <div id="poster">
+        <h1>Rat Tycoon</h1>
+        <div aria-hidden="true" id="floor"></div>
+        <div aria-hidden="true" id="worker"></div>
+        <div id="meter">
+          <div class="track" id="track" role="progressbar" aria-label="Loading the shop" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="rail"><div id="fill"><div id="paw"></div></div></div>
+          </div>
+          <p id="message" role="status">Opening the shop…</p>
+          <button id="retry" type="button" hidden>Try again</button>
+          <noscript>Turn on JavaScript to play Rat Tycoon.</noscript>
+        </div>
+      </div>
       <a href="./credits.txt" target="_blank" rel="noopener" id="credits">Credits</a>
-      <noscript>Turn on JavaScript to play Rat Tycoon.</noscript>
     </div>
     <p id="temporary" role="status" hidden>Browser storage is off. Your shop may reset when you leave.</p>
   </div>
 </main>
+<button id="fullscreen" type="button" aria-label="Enter fullscreen" title="Enter fullscreen"></button>
 <script>
 'use strict';
-const build={"version":"0.6.3","files":{"shop.wasm":{"url":"./wasm-95c744b23efadc.bin","mime":"application/wasm","bytes":39513091},"shop.pck":{"url":"./pck-c5424a31f51fab.bin","mime":"application/octet-stream","bytes":12755952}},"loader":"./engine-bfb78bba6cc41c.js"};
+const build={"version":"0.6.4","files":{"shop.wasm":{"url":"./wasm-95c744b23efadc.bin","mime":"application/wasm","bytes":39513091},"shop.pck":{"url":"./pck-79ded63a213c03.bin","mime":"application/octet-stream","bytes":11000864}},"loader":"./engine-bfb78bba6cc41c.js","animations":["./idle-5bcf1d7aa21f54.webp","./idle-9e330e5dc668e8.webp","./idle-68b6dd690e858c.webp","./idle-b80f5851d6d210.webp","./idle-458cefefcc21a5.webp","./idle-231964ac26d831.webp","./idle-85841e97b2d667.webp","./idle-40edcb48e5ae3e.webp","./idle-31bc2f5d92be6a.webp","./idle-9bd5d9a56970a7.webp"],"counter":"./counter-54be79562be53e.webp","rest":"./still-3136583b8df0d0.webp"};
 const el=id=>document.getElementById(id);
 const stage=el('stage'),screenBox=el('screen'),canvas=el('canvas'),opening=el('opening');
 function fit(){
@@ -72,6 +185,10 @@ function fit(){
   const h=stage.clientHeight;
   if(!w||!h)return;
   screenBox.style.width=w+'px';
+  // Match the stage, floor and camera projection used by ui/launch/boot.gd.
+  const tall=Math.min(h+w/6,w*1564/720);
+  opening.style.setProperty('--poster-h',tall+'px');
+  opening.style.setProperty('--poster-y',((h-tall)*.47)+'px');
   const density=Math.min(2,window.devicePixelRatio||1,1080/w,2048/h);
   const width=Math.round(w*density),height=Math.round(h*density);
   if(canvas.width!==width)canvas.width=width;
@@ -83,11 +200,234 @@ window.addEventListener('resize',fit);
 if(window.visualViewport)window.visualViewport.addEventListener('resize',fit);
 el('retry').onclick=()=>location.reload();
 let failed=false,ready=false,timer;
+// Download only one lightweight 3D render. The browser can animate it
+// while the engine is being fetched and compiled, even on a fresh visit.
+const poster=el('poster'), worker=el('worker'), track=el('track'), message=el('message');
+const motionKey='rat-tycoon:reduced',idleKey='rat-tycoon:last-idle';
+let reduced=false,previous=-1;
+try{reduced=localStorage.getItem(motionKey)==='1'}catch{}
+try{previous=Number(sessionStorage.getItem(idleKey)??'-1')}catch{}
+const motion=window.matchMedia('(prefers-reduced-motion:reduce)');
+const choices=build.animations.filter((_,i)=>i!==previous);
+const selected=choices[Math.floor(Math.random()*choices.length)];
+const picture=new Image();
+picture.fetchPriority='high';
+picture.onload=()=>{
+  poster.style.background='url("'+build.counter+'") center/100% 100% no-repeat';
+  poster.classList.add('painted');
+};
+picture.src=build.counter;
+let currentArt;
+function displayWorker(){
+  if(opening.hidden)return;
+  const still=motion.matches||reduced;
+  opening.classList.toggle('reduced',still);
+  const url=still?build.rest:selected;
+  if(currentArt&&currentArt.getAttribute('src')===url)return;
+  const next=new Image();
+  currentArt=next;
+  next.fetchPriority='high';
+  next.onload=()=>{
+    if(currentArt!==next||opening.hidden)return;
+    worker.style.backgroundImage='url("'+url+'")';
+    worker.dataset.pose=still?'reduced':'playing';
+    if(!still)try{sessionStorage.setItem(idleKey,String(build.animations.indexOf(selected)))}catch{}
+  };
+  next.onerror=()=>{
+    // Loading art is optional. A bad thumbnail must never block a shop.
+    if(!opening.hidden&&currentArt===next&&!still){
+      worker.style.backgroundImage='url("'+build.rest+'")';
+      worker.dataset.pose='fallback';
+    }
+  };
+  next.src=url;
+}
+displayWorker();
+if(motion.addEventListener)motion.addEventListener('change',displayWorker);
+window.ratShopMotion=value=>{
+  reduced=!!value;
+  try{localStorage.setItem(motionKey,reduced?'1':'0')}catch{}
+  if(!ready&&!failed)displayWorker();
+};
+let shown=0;
+function progress(value,caption){
+  if(failed||ready)return;
+  shown=Math.min(100,Math.max(shown,Math.floor(value)));
+  track.style.setProperty('--progress',shown+'%');
+  track.setAttribute('aria-valuenow',String(shown));
+  if(message.textContent!==caption)message.textContent=caption;
+}
+
+// Run after #stage, #screen, #opening, #canvas and the sibling #fullscreen button.
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const stage = document.getElementById('stage');
+  const screen = document.getElementById('screen');
+  const opening = document.getElementById('opening');
+  const canvas = document.getElementById('canvas');
+  const button = document.getElementById('fullscreen');
+
+  button.innerHTML = '<span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path class="fs-out" d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/>' +
+    '<path class="fs-in" d="M2 8h6V2m8 0v6h6M2 16h6v6m8 0v-6h6"/></svg></span>';
+
+  let playing = false, room = 0, frame = 0;
+  function place() {
+    frame = 0;
+    const bounds = stage.getBoundingClientRect();
+    const height = bounds.height + room;
+    const top = bounds.top - room;
+    // This is the shell's 9:16 fit before any space is reserved. Using the
+    // original height keeps the breakpoint stable during ResizeObserver events.
+    const width = Math.min(bounds.width, Math.floor(height * 9 / 16));
+    if (width <= 0) return;
+    const margin = (bounds.width - width) / 2 >= 62;
+    const strip = !margin && width < 286;
+    // The first live hit starts at y=81 of 720 wide. Allow two design pixels
+    // of slack. Reducing height can also reduce fitted width by 9/16.
+    const extra = Math.max(0, Math.ceil((44 - width * 79 / 720) / (1 - 79 / 1280)));
+    const need = margin ? 0 : strip ? 50 : extra;
+    if (room !== need) {
+      room = need;
+      stage.style.setProperty('--fs-room', room + 'px');
+    }
+    const rect = screen.getBoundingClientRect();
+    const unit = rect.width / 720;
+    let left = margin ? rect.right + 10 : bounds.right - 52;
+    let y = top + (strip ? 3 : 8);
+    let diameter = 40, center = 22;
+    if (playing && !margin && !strip) {
+      // Empty stretch of the shared title artwork, between the wordmark
+      // (ends near x=367) and the coin (begins near x=465).
+      left = rect.left + Math.min(415 * unit - 22, 462 * unit - 44);
+      y = Math.max(top, Math.min(rect.top + 31 * unit - 22, rect.top + 79 * unit - 44));
+      diameter = Math.min(38, 53 * unit);
+      center = rect.top + 31 * unit - y;
+    }
+    button.style.left = left + 'px';
+    button.style.top = y + 'px';
+    button.style.setProperty('--fs-diameter', diameter + 'px');
+    button.style.setProperty('--fs-center', center + 'px');
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(place);
+  }
+  window.ratShopPlaying = () => { playing = true; place(); };
+  new MutationObserver(() => {
+    if (!opening.hidden) { playing = false; place(); }
+  }).observe(opening, {attributes: true, attributeFilter: ['hidden']});
+  if (window.ResizeObserver) {
+    const observer = new ResizeObserver(schedule);
+    observer.observe(stage);
+    observer.observe(screen);
+    observer.observe(document.body);
+  }
+  window.addEventListener('resize', schedule);
+  window.addEventListener('orientationchange', schedule);
+  window.addEventListener('pageshow', schedule);
+  window.visualViewport?.addEventListener('resize', schedule);
+
+  const active = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  const request = root.requestFullscreen || root.webkitRequestFullscreen;
+  const leave = document.exitFullscreen || document.webkitExitFullscreen;
+  let timer = 0;
+  function sync() {
+    clearTimeout(timer);
+    timer = 0;
+    const on = active();
+    button.toggleAttribute('data-active', on);
+    button.title = on ? 'Exit fullscreen' : 'Enter fullscreen';
+    button.setAttribute('aria-label', button.title);
+    schedule();
+  }
+  function explain(blocked) {
+    sync();
+    if (document.getElementById('fs-help')) return;
+    const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const title = active() ? 'Still in fullscreen' :
+      blocked ? 'Fullscreen was blocked' : 'Fullscreen unavailable';
+    const text = active() ? 'Try Esc or your browser’s exit fullscreen control.' :
+      ios ? 'For a larger view on iPhone or iPad, open this page in Safari. Tap Share, then Add to Home Screen. Open the new shortcut.' :
+      blocked ? 'Open the game in its own browser tab, allow fullscreen if asked, then try again.' :
+      'This browser cannot open the game in fullscreen. Try opening the link in another browser.';
+    const dialog = document.createElement('dialog');
+    if (typeof dialog.showModal !== 'function') {
+      window.alert(title + '\n\n' + text);
+      return;
+    }
+    dialog.id = 'fs-help';
+    dialog.setAttribute('aria-labelledby', 'fs-title');
+    dialog.setAttribute('aria-describedby', 'fs-message');
+    dialog.innerHTML = '<strong id="fs-title"></strong><p id="fs-message"></p><button type="button">Got it</button>';
+    dialog.querySelector('strong').textContent = title;
+    dialog.querySelector('p').textContent = text;
+    dialog.querySelector('button').onclick = () => dialog.close();
+    dialog.onclose = () => { dialog.remove(); button.focus({preventScroll:true}); };
+    dialog.onkeydown = dialog.onkeyup = event => event.stopPropagation();
+    document.body.appendChild(dialog);
+    dialog.showModal();
+  }
+  function denied() {
+    if (timer) explain(true);
+  }
+  for (const name of ['fullscreenchange', 'webkitfullscreenchange']) {
+    document.addEventListener(name, sync);
+  }
+  for (const name of ['fullscreenerror', 'webkitfullscreenerror']) {
+    document.addEventListener(name, denied);
+  }
+  function toggle() {
+    if (timer) return;
+    const on = active();
+    if (!on && (!request || !leave)) return explain(false);
+    if (!on && (document.fullscreenEnabled ?? document.webkitFullscreenEnabled) === false) return explain(true);
+    if (on && !leave) return explain(true);
+    timer = setTimeout(() => active() === on ? denied() : sync(), 3000);
+    try {
+      // Consume the user's activation synchronously. Never resize as a substitute.
+      const result = on ? leave.call(document) : request.call(root);
+      if (result && result.then) result.then(() => {
+        if (active() !== on) sync();
+      }, denied);
+    } catch { denied(); }
+  }
+  button.addEventListener('click', event => {
+    event.stopPropagation();
+    toggle();
+  });
+  // Keep native button click, Enter and Space. Don't forward them to the canvas.
+  for (const name of ['pointerdown','pointerup','mousedown','mouseup','touchstart','touchend','keydown','keyup','dblclick']) {
+    button.addEventListener(name, event => {
+      event.stopPropagation();
+      if (event.type === 'keydown' && event.repeat && ['Enter',' '].includes(event.key)) event.preventDefault();
+    });
+  }
+  // Some browsers handle Esc themselves. If the key reaches the document,
+  // exit here so a single press never also dismisses a game panel.
+  window.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && active() && !document.getElementById('fs-help')) {
+      event.stopPropagation();
+      if (!event.repeat) toggle();
+    }
+    if (event.target === canvas && playing && event.key === 'Tab' &&
+        !event.ctrlKey && !event.metaKey && !event.altKey) {
+      event.preventDefault();
+      event.stopPropagation();
+      button.focus({preventScroll:true});
+    }
+  }, true);
+  sync();
+  place();
+})();
+
 function fail(message){
   if(failed)return;
   failed=true;clearTimeout(timer);
   document.documentElement.dataset.shop='error';
   opening.hidden=false;
+  opening.classList.add('problem');
   el('track').hidden=true;
   el('message').textContent=message;
   el('retry').hidden=false;
@@ -96,9 +436,14 @@ window.ratShopStatus=status=>{
   if(status==='unsafe'){fail('This build could not start safely. Please try again.');return}
   if(ready||failed)return;
   clearTimeout(timer);
+  progress(100,'Shop ready');
   ready=true;
   document.documentElement.dataset.shop=status;
   opening.hidden=true;
+  window.ratShopPlaying();
+  worker.style.backgroundImage='none';
+  currentArt=null;
+  if(motion.removeEventListener)motion.removeEventListener('change',displayWorker);
   if(status==='temporary'){
     el('temporary').hidden=false;
     setTimeout(()=>el('temporary').hidden=true,8500);
@@ -133,7 +478,6 @@ async function start(){
   await script(build.loader);
   const missing=Engine.getMissingFeatures({threads:false});
   if(missing.length){fail('This device needs WebGL 2 and WebAssembly. Open this link in a current browser with graphics acceleration enabled.');return}
-  let shown=0;
   const game=new Engine({
     executable:'shop',canvas,canvasResizePolicy:0,focusCanvas:true,
     args:['--audio-driver','Dummy'],
@@ -141,17 +485,16 @@ async function start(){
     fileSizes:Object.fromEntries(Object.entries(build.files).map(([key,file])=>[key,file.bytes])),
     onPrint:line=>{
       if(!ready&&!failed&&String(line).startsWith('Godot Engine')){
-        el('fill').style.transform='scaleX(1)';
-        el('message').textContent='Opening the shop…';
-        shown=1;
+        progress(97,'Opening the shop…');
       }
     },
     onExit:()=>fail('Your shop has closed. Reopen it to keep playing.'),
     onProgress:(loaded,total)=>{
       if(!total||ready||failed)return;
-      shown=Math.max(shown,Math.min(1,loaded/total));
-      el('fill').style.transform='scaleX('+shown+')';
-      el('message').textContent=shown>=1?'Opening the shop…':'Loading the shop · '+Math.floor(shown*100)+'%';
+      if(shown>=97)return;
+      // Keep the final few percent for initialization and the first drawn frame.
+      const part=Math.min(1,loaded/total);
+      progress(part*94,part>=1?'Opening the shop…':'Loading the shop…');
     }
   });
   await game.startGame();
