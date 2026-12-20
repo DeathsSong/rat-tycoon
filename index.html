@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#671d39">
+<meta name="description" content="Run a tiny shop with Clover and the crew. Grow mint, sell tea and expand your rat-run business.">
+<meta name="robots" content="noindex,nofollow">
+<title>Rat Tycoon</title>
+<link rel="icon" type="image/png" href="./clover.png">
+<link rel="apple-touch-icon" href="./clover.png">
+<link rel="license" href="./credits.txt">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
+body{
+  height:100dvh;
+  background:radial-gradient(ellipse at 50% 30%,#7e2944 0%,#51112e 49%,#310b21 100%);
+  font:500 16px/1.4 system-ui,sans-serif;color:#ffedba;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+#stage{height:100%;width:100%;display:grid;place-items:center}
+#screen{position:relative;isolation:isolate;overflow:hidden;background:#671d39;
+  width:min(100%,56.25vh);height:100%;max-width:100%;max-height:100%}
+@media(min-aspect-ratio: 4/5){
+  #screen{box-shadow:0 0 0 1px #ffca74aa,0 0 0 5px #381021,0 0 80px #27071788}
+}
+canvas{display:block;width:100%;height:100%;border:none;outline:none;
+  touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#opening{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;
+  text-align:center;background:#671d39}
+h1{font:bold clamp(26px,5.4vh,53px)/1.12 Georgia,serif;letter-spacing:-.025em;margin:0 0 -.4em;text-shadow:0 3px #461329;z-index:1}
+#mascot{width:clamp(80px,23vh,210px);height:auto;max-width:58%;user-select:none;pointer-events:none}
+.track{width:59%;max-width:280px;padding:2px;height:13px;border-radius:1em;background:#2f0519;
+  margin:clamp(17px,4vh,34px) auto 0;box-shadow:0 0 0 1px #b65837}
+#fill{width:100%;height:100%;background:linear-gradient(#ffe390,#ffa526);border-radius:inherit;
+  transform-origin:left;transform:scaleX(0);transition:transform .13s linear}
+#message{max-width:88%;margin:.9em auto 0;font-size:clamp(13px,2vh,17px)}
+#retry{padding:.7em 1.6em;margin-top:1.2em;background:#ffcb60;color:#4b1a16;font:bold 17px Georgia,serif;
+  border:2px solid #ffebac;box-shadow:0 3px #bc6a24;border-radius:24px;cursor:pointer}
+#credits{position:absolute;bottom:1rem;color:#f1cea6;font-size:12px;text-underline-offset:.2em}
+#temporary{position:absolute;bottom:11%;left:5%;right:5%;margin:0;padding:12px;border-radius:14px;
+  background:#41102b;color:#fff4d2;text-align:center;pointer-events:none}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){#fill{transition:none}}
+@media(max-height:470px){#credits{bottom:5px}#mascot{width:20vh}}
+</style>
+</head>
+<body>
+<main id="stage">
+  <div id="screen">
+    <canvas id="canvas" tabindex="0" aria-label="Rat Tycoon shop. Tap a plot to build or select a station to upgrade."></canvas>
+    <div id="opening">
+      <h1>Rat Tycoon</h1>
+      <img id="mascot" src="./clover.png" alt="Clover with a mint sprig" width="512" height="512">
+      <div id="track" class="track" aria-hidden="true"><div id="fill"></div></div>
+      <p id="message" role="status">Opening the shop…</p>
+      <button id="retry" type="button" hidden>Try again</button>
+      <a href="./credits.txt" target="_blank" rel="noopener" id="credits">Credits</a>
+      <noscript>Turn on JavaScript to play Rat Tycoon.</noscript>
+    </div>
+    <p id="temporary" role="status" hidden>Browser storage is off. Your shop may reset when you leave.</p>
+  </div>
+</main>
+<script>
+'use strict';
+const build={"version":"0.6.2","files":{"shop.wasm":{"url":"./wasm-95c744b23efadc.bin","mime":"application/wasm","bytes":39513091},"shop.pck":{"url":"./pck-17122d89382ffb.bin","mime":"application/octet-stream","bytes":12890336}},"loader":"./engine-bfb78bba6cc41c.js"};
+const el=id=>document.getElementById(id);
+const stage=el('stage'),screenBox=el('screen'),canvas=el('canvas'),opening=el('opening');
+function fit(){
+  const w=Math.min(stage.clientWidth,Math.floor(stage.clientHeight*9/16));
+  const h=stage.clientHeight;
+  if(!w||!h)return;
+  screenBox.style.width=w+'px';
+  const density=Math.min(2,window.devicePixelRatio||1,1080/w,2048/h);
+  const width=Math.round(w*density),height=Math.round(h*density);
+  if(canvas.width!==width)canvas.width=width;
+  if(canvas.height!==height)canvas.height=height;
+}
+fit();
+if(window.ResizeObserver)new ResizeObserver(fit).observe(stage);
+window.addEventListener('resize',fit);
+if(window.visualViewport)window.visualViewport.addEventListener('resize',fit);
+el('retry').onclick=()=>location.reload();
+let failed=false,ready=false,timer;
+function fail(message){
+  if(failed)return;
+  failed=true;clearTimeout(timer);
+  document.documentElement.dataset.shop='error';
+  opening.hidden=false;
+  el('track').hidden=true;
+  el('message').textContent=message;
+  el('retry').hidden=false;
+}
+window.ratShopStatus=status=>{
+  if(status==='unsafe'){fail('This build could not start safely. Please try again.');return}
+  if(ready||failed)return;
+  clearTimeout(timer);
+  ready=true;
+  document.documentElement.dataset.shop=status;
+  opening.hidden=true;
+  if(status==='temporary'){
+    el('temporary').hidden=false;
+    setTimeout(()=>el('temporary').hidden=true,8500);
+  }
+};
+function script(url){
+  return new Promise((resolve,reject)=>{
+    const s=document.createElement('script');s.src=url;s.onload=resolve;s.onerror=reject;
+    document.head.appendChild(s);
+  });
+}
+// GitHub Pages cannot configure Content-Encoding per file. Decompress the
+// two versioned game files as streams, directly into the Godot loader.
+let inflate;
+window.ratShopFetch=async name=>{
+  const file=build.files[name];
+  if(!file)throw Error('Unknown game file');
+  const res=await fetch(file.url);
+  if(!res.ok)throw Error('Game file unavailable');
+  let body;
+  if(window.DecompressionStream && res.body){
+    body=res.body.pipeThrough(new DecompressionStream('gzip'));
+  }else{
+    if(!inflate)inflate=script('./inflate.min.js');
+    const [bytes]=await Promise.all([res.arrayBuffer(),inflate]);
+    body=window.pako.ungzip(new Uint8Array(bytes));
+  }
+  return new Response(body,{headers:{'Content-Type':file.mime,'Content-Length':String(file.bytes)}});
+};
+async function start(){
+  if(!window.WebAssembly||!window.fetch){fail('Open this link in a recent version of Safari, Chrome, Firefox or Edge.');return}
+  await script(build.loader);
+  const missing=Engine.getMissingFeatures({threads:false});
+  if(missing.length){fail('This device needs WebGL 2 and WebAssembly. Open this link in a current browser with graphics acceleration enabled.');return}
+  let shown=0;
+  const game=new Engine({
+    executable:'shop',canvas,canvasResizePolicy:0,focusCanvas:true,
+    args:['--audio-driver','Dummy'],
+    ensureCrossOriginIsolationHeaders:false,
+    fileSizes:Object.fromEntries(Object.entries(build.files).map(([key,file])=>[key,file.bytes])),
+    onPrint:line=>{
+      if(!ready&&!failed&&String(line).startsWith('Godot Engine')){
+        el('fill').style.transform='scaleX(1)';
+        el('message').textContent='Opening the shop…';
+        shown=1;
+      }
+    },
+    onExit:()=>fail('Your shop has closed. Reopen it to keep playing.'),
+    onProgress:(loaded,total)=>{
+      if(!total||ready||failed)return;
+      shown=Math.max(shown,Math.min(1,loaded/total));
+      el('fill').style.transform='scaleX('+shown+')';
+      el('message').textContent=shown>=1?'Opening the shop…':'Loading the shop · '+Math.floor(shown*100)+'%';
+    }
+  });
+  await game.startGame();
+  if(!ready&&!failed)timer=setTimeout(()=>fail('The shop took too long to open. Please reload.'),60000);
+}
+start().catch(error=>{
+  console.error(error);
+  fail('The shop couldn’t open. Check your connection and try again.');
+});
+</script>
+</body>
+</html>
